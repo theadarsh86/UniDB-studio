@@ -1,0 +1,33 @@
+prof_id,full_name,dept_id,designation,salary,hire_year,email,research_area
+101,Dr. Manjunath Gonal,1,Professor & HOD,162000,2007,manjunath.gonal@unidb.edu.in,Distributed Databases
+102,Dr. Guruprasad Konnurmath,1,Professor,146000,2013,guruprasad.konnurmath@unidb.edu.in,Query Optimization
+103,Dr. Siddharth Hugar,1,Associate Professor,124000,2016,siddharth.hugar@unidb.edu.in,Systems & OS
+104,Prof. Karibasappa Deshpande,1,Assistant Professor,91000,2023,karibasappa.deshpande@unidb.edu.in,Cryptography & Security
+105,Dr. Ashraf Unnisa,2,Professor & HOD,170000,2008,ashraf.unnisa@unidb.edu.in,VLSI Design
+106,Dr. Nivedita Kulkarni,2,Professor,144000,2013,nivedita.kulkarni@unidb.edu.in,5G Signal Processing
+107,Dr. Rajeshwari Patil,2,Associate Professor,122000,2018,rajeshwari.patil@unidb.edu.in,IoT Embedded Systems
+108,Prof. Prakash Joshi,2,Assistant Professor,95000,2023,prakash.joshi@unidb.edu.in,RF Photonics
+109,Dr. Sandeep Rao,3,Professor & HOD,168000,2006,sandeep.rao@unidb.edu.in,Large Language Models
+110,Dr. Meenakshi Bhat,3,Professor,138000,2013,meenakshi.bhat@unidb.edu.in,Graph Neural Networks
+111,Dr. Arvind Shetty,3,Associate Professor,115000,2016,arvind.shetty@unidb.edu.in,Causal Inference
+112,Prof. Kavitha Hegde,3,Assistant Professor,92000,2021,kavitha.hegde@unidb.edu.in,Computer Vision
+113,Dr. Raghavendra Naik,4,Professor & HOD,168000,2006,raghavendra.naik@unidb.edu.in,Computational Fluid Dynamics
+114,Dr. Shruti Kamat,4,Professor,148000,2012,shruti.kamat@unidb.edu.in,Additive Manufacturing
+115,Dr. Vinayak Reddy,4,Associate Professor,124000,2017,vinayak.reddy@unidb.edu.in,Thermal Systems
+116,Prof. Deepa Hiremath,4,Assistant Professor,91000,2022,deepa.hiremath@unidb.edu.in,Composite Materials
+117,Dr. Harish Jadhav,5,Professor & HOD,165000,2007,harish.jadhav@unidb.edu.in,Earthquake Engineering
+118,Dr. Sunita Chavan,5,Professor,143000,2012,sunita.chavan@unidb.edu.in,Smart Transportation
+119,Dr. Nagaraj Savadatti,5,Associate Professor,122000,2018,nagaraj.savadatti@unidb.edu.in,Sustainable Concrete
+120,Prof. Priyanka Angadi,5,Assistant Professor,89000,2023,priyanka.angadi@unidb.edu.in,Hydrology
+121,Dr. Mahesh Bellad,6,Professor & HOD,166000,2006,mahesh.bellad@unidb.edu.in,Autonomous Navigation
+122,Dr. Anitha Shirur,6,Professor,146000,2013,anitha.shirur@unidb.edu.in,Soft Robotics
+123,Dr. Basavaraj Biradar,6,Associate Professor,118000,2017,basavaraj.biradar@unidb.edu.in,SLAM & Perception
+124,Prof. Lakshmi Nadkarni,6,Assistant Professor,95000,2021,lakshmi.nadkarni@unidb.edu.in,Control Theory
+125,Dr. Girish Goudar,7,Professor & HOD,171000,2008,girish.goudar@unidb.edu.in,Synthetic Biology
+126,Dr. Padma Mathad,7,Professor,147000,2012,padma.mathad@unidb.edu.in,Bioinformatics
+127,Dr. Santosh Pawar,7,Associate Professor,114000,2018,santosh.pawar@unidb.edu.in,Bioprocess Engineering
+128,Prof. Rekha Katti,7,Assistant Professor,93000,2022,rekha.katti@unidb.edu.in,Tissue Modeling
+129,Dr. Chetan Shinde,8,Professor & HOD,168000,2007,chetan.shinde@unidb.edu.in,Bioclimatic Architecture
+130,Dr. Vandana Malagi,8,Professor,139000,2012,vandana.malagi@unidb.edu.in,Urban Resilience
+131,Dr. Prashant Kamble,8,Associate Professor,123000,2018,prashant.kamble@unidb.edu.in,Parametric Design
+132,Prof. Swati Vyas,8,Assistant Professor,95000,2021,swati.vyas@unidb.edu.in,Heritage Conservation

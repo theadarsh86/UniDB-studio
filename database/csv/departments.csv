@@ -1,0 +1,9 @@
+dept_id,dept_code,dept_name,building,annual_budget,established_year
+1,CSE,Computer Science & Engineering,Tech Park Block A,4500000,1985
+2,ECE,Electronics & Communication,Main Academic Block B,3800000,1982
+3,AIDS,Artificial Intelligence & Data Science,Innovation Hub C,4200000,2020
+4,MECH,Mechanical Engineering,Workshop Complex D,3400000,1965
+5,CIVIL,Civil & Infrastructure Engineering,Heritage Block E,2900000,1960
+6,ROBO,Robotics & Automation,Mechatronics Wing F,3950000,2019
+7,BIOT,Biotechnology & Bioengineering,Life Sciences Center G,3100000,2004
+8,ARCH,School of Architecture,Design Studio H,2750000,1995

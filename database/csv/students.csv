@@ -1,0 +1,161 @@
+student_id,usn,full_name,gender,dept_id,semester,admission_year,cgpa,email,city,residence_type,scholarship_tier
+1001,01FE26BCS001,Deepak Mittal,M,1,2,2026,5.67,01fe26bcs001@unidb.edu.in,Kalaburagi,Day Scholar,Standard
+1002,01FE23BCS002,Priya Hegde,F,1,7,2023,7.09,01fe23bcs002@unidb.edu.in,Vijayapura,Day Scholar,Standard
+1003,01FE26BCS003,Akash Shetty,M,1,2,2026,7.76,01fe26bcs003@unidb.edu.in,Kalaburagi,Day Scholar,Standard
+1004,01FE25BCS004,Mansi Gowda,F,1,4,2025,7.44,01fe25bcs004@unidb.edu.in,Hubballi,Hosteller,Standard
+1005,01FE26BCS005,Parth Savadatti,M,1,2,2026,7.77,01fe26bcs005@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1006,01FE25BCS006,Archana Patil,F,1,4,2025,7.15,01fe25bcs006@unidb.edu.in,Gadag,Hosteller,Standard
+1007,01FE26BCS007,Suraj Desai,M,1,2,2026,9.43,01fe26bcs007@unidb.edu.in,Vijayapura,Day Scholar,Merit Gold
+1008,01FE26BCS008,Meghana Gowda,F,1,2,2026,7.65,01fe26bcs008@unidb.edu.in,Gadag,Hosteller,Standard
+1009,01FE23BCS009,Ritesh Pillai,M,1,7,2023,7.0,01fe23bcs009@unidb.edu.in,Davangere,Hosteller,Standard
+1010,01FE23BCS010,Keerthi Naik,F,1,8,2023,7.06,01fe23bcs010@unidb.edu.in,Haveri,Hosteller,Standard
+1011,01FE25BCS011,Samarth Hegde,M,1,3,2025,9.68,01fe25bcs011@unidb.edu.in,Vijayapura,Hosteller,Merit Gold
+1012,01FE24BCS012,Harshita Angadi,F,1,5,2024,7.49,01fe24bcs012@unidb.edu.in,Udupi,Hosteller,Standard
+1013,01FE25BCS013,Karthik Deshpande,M,1,4,2025,7.31,01fe25bcs013@unidb.edu.in,Hubballi,Hosteller,Standard
+1014,01FE26BCS014,Spoorthi Shetty,F,1,2,2026,8.09,01fe26bcs014@unidb.edu.in,Mangaluru,Hosteller,Standard
+1015,01FE26BCS015,Aryan Pawar,M,1,2,2026,9.49,01fe26bcs015@unidb.edu.in,Bengaluru,Day Scholar,Merit Gold
+1016,01FE26BCS016,Pragati Deshpande,F,1,2,2026,8.44,01fe26bcs016@unidb.edu.in,Haveri,Hosteller,Standard
+1017,01FE24BCS017,Kiran Reddy,M,1,5,2024,7.98,01fe24bcs017@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1018,01FE25BCS018,Bhavana Tambe,F,1,3,2025,9.31,01fe25bcs018@unidb.edu.in,Kalaburagi,Day Scholar,Merit Gold
+1019,01FE24BCS019,Abhishek Savadatti,M,1,6,2024,9.39,01fe24bcs019@unidb.edu.in,Haveri,Day Scholar,Merit Gold
+1020,01FE23BCS020,Divya Sharma,F,1,7,2023,9.31,01fe23bcs020@unidb.edu.in,Gadag,Day Scholar,Merit Gold
+1021,01FE25BEC001,Rahul Kulkarni,M,2,3,2025,9.31,01fe25bec001@unidb.edu.in,Hyderabad,Hosteller,Merit Gold
+1022,01FE25BEC002,Nandini Nair,F,2,3,2025,9.11,01fe25bec002@unidb.edu.in,Belagavi,Day Scholar,Merit Silver
+1023,01FE23BEC003,Kushal Bhat,M,2,8,2023,7.39,01fe23bec003@unidb.edu.in,Mangaluru,Hosteller,Standard
+1024,01FE25BEC004,Spoorthi Siddiqa,F,2,4,2025,8.12,01fe25bec004@unidb.edu.in,Bengaluru,Hosteller,Standard
+1025,01FE23BEC005,Manoj Nandi,M,2,7,2023,7.99,01fe23bec005@unidb.edu.in,Davangere,Hosteller,Standard
+1026,01FE23BEC006,Apeksha Kini,F,2,8,2023,8.54,01fe23bec006@unidb.edu.in,Pune,Hosteller,Merit Silver
+1027,01FE25BEC007,Siddharth Katti,M,2,4,2025,9.56,01fe25bec007@unidb.edu.in,Ballari,Day Scholar,Merit Gold
+1028,01FE23BEC008,Sahana Hiremath,F,2,8,2023,8.68,01fe23bec008@unidb.edu.in,Vijayapura,Day Scholar,Merit Silver
+1029,01FE23BEC009,Omkar Gowda,M,2,7,2023,8.51,01fe23bec009@unidb.edu.in,Mangaluru,Hosteller,Merit Silver
+1030,01FE26BEC010,Bhavana Kulkarni,F,2,2,2026,8.48,01fe26bec010@unidb.edu.in,Hyderabad,Day Scholar,Standard
+1031,01FE24BEC011,Shreyas Biradar,M,2,5,2024,6.98,01fe24bec011@unidb.edu.in,Mangaluru,Hosteller,Standard
+1032,01FE23BEC012,Shreya Sharma,F,2,7,2023,6.26,01fe23bec012@unidb.edu.in,Kalaburagi,Day Scholar,Standard
+1033,01FE23BEC013,Suhas Hegde,M,2,7,2023,7.53,01fe23bec013@unidb.edu.in,Dharwad,Day Scholar,Standard
+1034,01FE26BEC014,Ananya Verma,F,2,2,2026,9.12,01fe26bec014@unidb.edu.in,Davangere,Hosteller,Merit Silver
+1035,01FE25BEC015,Nitin Sharma,M,2,4,2025,7.29,01fe25bec015@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1036,01FE24BEC016,Sinchana Jadhav,F,2,5,2024,9.2,01fe24bec016@unidb.edu.in,Vijayapura,Hosteller,Merit Gold
+1037,01FE26BEC017,Chaitanya Agarwal,M,2,2,2026,7.79,01fe26bec017@unidb.edu.in,Mangaluru,Hosteller,Standard
+1038,01FE24BEC018,Meghana Kulkarni,F,2,6,2024,9.29,01fe24bec018@unidb.edu.in,Dharwad,Day Scholar,Merit Gold
+1039,01FE23BEC019,Kiran Siddiqa,M,2,7,2023,7.78,01fe23bec019@unidb.edu.in,Mysuru,Day Scholar,Standard
+1040,01FE25BEC020,Neha Siddiqa,F,2,4,2025,8.79,01fe25bec020@unidb.edu.in,Ballari,Day Scholar,Merit Silver
+1041,01FE26BAD001,Darshan Nandi,M,3,2,2026,8.11,01fe26bad001@unidb.edu.in,Hyderabad,Hosteller,Standard
+1042,01FE23BAD002,Shreya Siddiqa,F,3,7,2023,7.92,01fe23bad002@unidb.edu.in,Hubballi,Day Scholar,Standard
+1043,01FE24BAD003,Yash Reddy,M,3,5,2024,9.24,01fe24bad003@unidb.edu.in,Mysuru,Hosteller,Merit Gold
+1044,01FE25BAD004,Tanvi Shenoy,F,3,3,2025,8.05,01fe25bad004@unidb.edu.in,Hyderabad,Day Scholar,Standard
+1045,01FE24BAD005,Anirudh Agarwal,M,3,6,2024,9.58,01fe24bad005@unidb.edu.in,Gadag,Day Scholar,Merit Gold
+1046,01FE24BAD006,Bhavana Desai,F,3,5,2024,8.97,01fe24bad006@unidb.edu.in,Pune,Day Scholar,Merit Silver
+1047,01FE25BAD007,Vishal Bellad,M,3,3,2025,8.42,01fe25bad007@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1048,01FE26BAD008,Harshita Pillai,F,3,2,2026,9.58,01fe26bad008@unidb.edu.in,Mysuru,Day Scholar,Merit Gold
+1049,01FE23BAD009,Harsha Pawar,M,3,8,2023,8.05,01fe23bad009@unidb.edu.in,Kalaburagi,Day Scholar,Standard
+1050,01FE23BAD010,Sahana Naik,F,3,8,2023,9.34,01fe23bad010@unidb.edu.in,Ballari,Day Scholar,Merit Gold
+1051,01FE25BAD011,Vivaan Menon,M,3,4,2025,7.22,01fe25bad011@unidb.edu.in,Pune,Hosteller,Standard
+1052,01FE23BAD012,Keerthi Pawar,F,3,8,2023,6.21,01fe23bad012@unidb.edu.in,Mangaluru,Hosteller,Standard
+1053,01FE25BAD013,Gaurav Hegde,M,3,4,2025,8.01,01fe25bad013@unidb.edu.in,Haveri,Day Scholar,Standard
+1054,01FE25BAD014,Pooja Kamat,F,3,3,2025,8.37,01fe25bad014@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1055,01FE24BAD015,Nitin Rao,M,3,5,2024,7.83,01fe24bad015@unidb.edu.in,Belagavi,Hosteller,Standard
+1056,01FE25BAD016,Bhoomika Siddiqa,F,3,3,2025,8.74,01fe25bad016@unidb.edu.in,Vijayapura,Hosteller,Merit Silver
+1057,01FE23BAD017,Harsha Biradar,M,3,7,2023,7.68,01fe23bad017@unidb.edu.in,Davangere,Day Scholar,Standard
+1058,01FE25BAD018,Bhoomika Vyas,F,3,4,2025,7.42,01fe25bad018@unidb.edu.in,Pune,Day Scholar,Standard
+1059,01FE23BAD019,Vishal Hegde,M,3,8,2023,8.7,01fe23bad019@unidb.edu.in,Hyderabad,Day Scholar,Merit Silver
+1060,01FE25BAD020,Simran Bellad,F,3,3,2025,7.24,01fe25bad020@unidb.edu.in,Dharwad,Day Scholar,Standard
+1061,01FE25BME001,Suraj Iyer,M,4,4,2025,6.76,01fe25bme001@unidb.edu.in,Bengaluru,Day Scholar,Standard
+1062,01FE24BME002,Kavya Menon,F,4,6,2024,8.24,01fe24bme002@unidb.edu.in,Udupi,Hosteller,Standard
+1063,01FE24BME003,Sagar Verma,M,4,6,2024,8.35,01fe24bme003@unidb.edu.in,Mysuru,Hosteller,Standard
+1064,01FE25BME004,Archana Chavan,F,4,4,2025,7.42,01fe25bme004@unidb.edu.in,Shivamogga,Hosteller,Standard
+1065,01FE23BME005,Arjun Nair,M,4,7,2023,8.71,01fe23bme005@unidb.edu.in,Kalaburagi,Day Scholar,Merit Silver
+1066,01FE26BME006,Keerthi Hegde,F,4,2,2026,7.93,01fe26bme006@unidb.edu.in,Mangaluru,Hosteller,Standard
+1067,01FE26BME007,Varun Biradar,M,4,2,2026,6.17,01fe26bme007@unidb.edu.in,Ballari,Hosteller,Standard
+1068,01FE25BME008,Harshita Naik,F,4,3,2025,7.97,01fe25bme008@unidb.edu.in,Dharwad,Day Scholar,Standard
+1069,01FE25BME009,Nikhil Shinde,M,4,4,2025,6.23,01fe25bme009@unidb.edu.in,Hubballi,Hosteller,Standard
+1070,01FE24BME010,Ayesha Verma,F,4,6,2024,8.11,01fe24bme010@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1071,01FE26BME011,Deepak Goudar,M,4,2,2026,7.45,01fe26bme011@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1072,01FE23BME012,Divya Gowda,F,4,7,2023,7.41,01fe23bme012@unidb.edu.in,Hyderabad,Hosteller,Standard
+1073,01FE24BME013,Tejas Goudar,M,4,6,2024,6.89,01fe24bme013@unidb.edu.in,Hubballi,Hosteller,Standard
+1074,01FE23BME014,Vaishnavi Bellad,F,4,8,2023,6.46,01fe23bme014@unidb.edu.in,Gadag,Day Scholar,Standard
+1075,01FE24BME015,Arjun Bhat,M,4,5,2024,7.18,01fe24bme015@unidb.edu.in,Hyderabad,Day Scholar,Standard
+1076,01FE26BME016,Tanvi Rao,F,4,2,2026,9.09,01fe26bme016@unidb.edu.in,Hyderabad,Hosteller,Merit Silver
+1077,01FE23BME017,Aditya Rao,M,4,7,2023,7.12,01fe23bme017@unidb.edu.in,Gadag,Hosteller,Standard
+1078,01FE23BME018,Chitra Iyer,F,4,7,2023,9.05,01fe23bme018@unidb.edu.in,Pune,Hosteller,Merit Silver
+1079,01FE24BME019,Tanmay Rao,M,4,6,2024,8.15,01fe24bme019@unidb.edu.in,Hubballi,Hosteller,Standard
+1080,01FE26BME020,Shreya Jadhav,F,4,2,2026,7.79,01fe26bme020@unidb.edu.in,Pune,Day Scholar,Standard
+1081,01FE25BCV001,Shreyas Mittal,M,5,4,2025,8.15,01fe25bcv001@unidb.edu.in,Dharwad,Day Scholar,Standard
+1082,01FE26BCV002,Sinchana Vyas,F,5,2,2026,8.76,01fe26bcv002@unidb.edu.in,Hubballi,Day Scholar,Merit Silver
+1083,01FE26BCV003,Aditya Agarwal,M,5,2,2026,8.68,01fe26bcv003@unidb.edu.in,Ballari,Hosteller,Merit Silver
+1084,01FE24BCV004,Diya Shinde,F,5,5,2024,7.52,01fe24bcv004@unidb.edu.in,Hyderabad,Hosteller,Standard
+1085,01FE26BCV005,Kushal Savadatti,M,5,2,2026,8.07,01fe26bcv005@unidb.edu.in,Belagavi,Day Scholar,Standard
+1086,01FE25BCV006,Tanvi Siddiqa,F,5,4,2025,8.21,01fe25bcv006@unidb.edu.in,Bengaluru,Day Scholar,Standard
+1087,01FE23BCV007,Tejas Menon,M,5,8,2023,9.95,01fe23bcv007@unidb.edu.in,Dharwad,Day Scholar,Merit Gold
+1088,01FE26BCV008,Isha Gowda,F,5,2,2026,7.49,01fe26bcv008@unidb.edu.in,Ballari,Hosteller,Standard
+1089,01FE24BCV009,Karthik Kamat,M,5,5,2024,7.43,01fe24bcv009@unidb.edu.in,Ballari,Hosteller,Standard
+1090,01FE24BCV010,Nikita Pillai,F,5,6,2024,8.28,01fe24bcv010@unidb.edu.in,Dharwad,Day Scholar,Standard
+1091,01FE23BCV011,Tanmay Savadatti,M,5,7,2023,7.11,01fe23bcv011@unidb.edu.in,Dharwad,Hosteller,Standard
+1092,01FE24BCV012,Nidhi Tambe,F,5,5,2024,8.78,01fe24bcv012@unidb.edu.in,Mangaluru,Hosteller,Merit Silver
+1093,01FE26BCV013,Harsha Siddiqa,M,5,2,2026,9.57,01fe26bcv013@unidb.edu.in,Hubballi,Day Scholar,Merit Gold
+1094,01FE24BCV014,Shreya Chavan,F,5,6,2024,8.87,01fe24bcv014@unidb.edu.in,Belagavi,Hosteller,Merit Silver
+1095,01FE26BCV015,Pranav Kamble,M,5,2,2026,8.09,01fe26bcv015@unidb.edu.in,Hyderabad,Hosteller,Standard
+1096,01FE24BCV016,Pooja Angadi,F,5,6,2024,6.88,01fe24bcv016@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1097,01FE26BCV017,Omkar Tambe,M,5,2,2026,8.15,01fe26bcv017@unidb.edu.in,Davangere,Day Scholar,Standard
+1098,01FE23BCV018,Kavya Hegde,F,5,8,2023,7.59,01fe23bcv018@unidb.edu.in,Mysuru,Day Scholar,Standard
+1099,01FE25BCV019,Ritesh Kini,M,5,3,2025,7.7,01fe25bcv019@unidb.edu.in,Udupi,Hosteller,Standard
+1100,01FE26BCV020,Srushti Joshi,F,5,2,2026,8.32,01fe26bcv020@unidb.edu.in,Gadag,Day Scholar,Standard
+1101,01FE26BRB001,Ritesh Shenoy,M,6,2,2026,8.33,01fe26brb001@unidb.edu.in,Ballari,Day Scholar,Standard
+1102,01FE26BRB002,Divya Hiremath,F,6,2,2026,7.75,01fe26brb002@unidb.edu.in,Pune,Hosteller,Standard
+1103,01FE25BRB003,Vikram Hegde,M,6,4,2025,9.15,01fe25brb003@unidb.edu.in,Shivamogga,Day Scholar,Merit Silver
+1104,01FE26BRB004,Tanvi Shinde,F,6,2,2026,7.53,01fe26brb004@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1105,01FE24BRB005,Darshan Jadhav,M,6,6,2024,9.5,01fe24brb005@unidb.edu.in,Mysuru,Day Scholar,Merit Gold
+1106,01FE25BRB006,Bhavana Patil,F,6,4,2025,8.04,01fe25brb006@unidb.edu.in,Vijayapura,Hosteller,Standard
+1107,01FE25BRB007,Aryan Mittal,M,6,4,2025,9.31,01fe25brb007@unidb.edu.in,Udupi,Hosteller,Merit Gold
+1108,01FE26BRB008,Vaishnavi Verma,F,6,2,2026,8.25,01fe26brb008@unidb.edu.in,Hubballi,Hosteller,Standard
+1109,01FE26BRB009,Rahul Kamble,M,6,2,2026,7.23,01fe26brb009@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1110,01FE26BRB010,Pooja Reddy,F,6,2,2026,8.07,01fe26brb010@unidb.edu.in,Gadag,Day Scholar,Standard
+1111,01FE25BRB011,Shreyas Chavan,M,6,3,2025,8.25,01fe25brb011@unidb.edu.in,Belagavi,Hosteller,Standard
+1112,01FE23BRB012,Harshita Bhat,F,6,7,2023,6.76,01fe23brb012@unidb.edu.in,Haveri,Day Scholar,Standard
+1113,01FE24BRB013,Pranav Shinde,M,6,5,2024,9.95,01fe24brb013@unidb.edu.in,Gadag,Day Scholar,Merit Gold
+1114,01FE26BRB014,Aishwarya Kulkarni,F,6,2,2026,7.5,01fe26brb014@unidb.edu.in,Bengaluru,Day Scholar,Standard
+1115,01FE25BRB015,Ritesh Vyas,M,6,3,2025,8.72,01fe25brb015@unidb.edu.in,Dharwad,Day Scholar,Merit Silver
+1116,01FE24BRB016,Pragati Agarwal,F,6,6,2024,9.38,01fe24brb016@unidb.edu.in,Belagavi,Day Scholar,Merit Gold
+1117,01FE25BRB017,Varun Kini,M,6,4,2025,7.84,01fe25brb017@unidb.edu.in,Vijayapura,Hosteller,Standard
+1118,01FE25BRB018,Aishwarya Nair,F,6,4,2025,7.3,01fe25brb018@unidb.edu.in,Vijayapura,Day Scholar,Standard
+1119,01FE26BRB019,Kiran Tambe,M,6,2,2026,7.38,01fe26brb019@unidb.edu.in,Dharwad,Day Scholar,Standard
+1120,01FE24BRB020,Sinchana Mathad,F,6,6,2024,8.02,01fe24brb020@unidb.edu.in,Ballari,Day Scholar,Standard
+1121,01FE23BBT001,Parth Verma,M,7,7,2023,7.82,01fe23bbt001@unidb.edu.in,Pune,Day Scholar,Standard
+1122,01FE26BBT002,Sahana Bellad,F,7,2,2026,5.76,01fe26bbt002@unidb.edu.in,Udupi,Hosteller,Standard
+1123,01FE26BBT003,Suhas Nair,M,7,2,2026,7.48,01fe26bbt003@unidb.edu.in,Hubballi,Day Scholar,Standard
+1124,01FE26BBT004,Ananya Katti,F,7,2,2026,8.73,01fe26bbt004@unidb.edu.in,Dharwad,Hosteller,Merit Silver
+1125,01FE23BBT005,Dev Deshpande,M,7,8,2023,6.58,01fe23bbt005@unidb.edu.in,Vijayapura,Day Scholar,Standard
+1126,01FE23BBT006,Divya Reddy,F,7,7,2023,9.55,01fe23bbt006@unidb.edu.in,Davangere,Hosteller,Merit Gold
+1127,01FE26BBT007,Nitin Shenoy,M,7,2,2026,9.5,01fe26bbt007@unidb.edu.in,Dharwad,Day Scholar,Merit Gold
+1128,01FE23BBT008,Kavya Bhat,F,7,8,2023,9.53,01fe23bbt008@unidb.edu.in,Dharwad,Hosteller,Merit Gold
+1129,01FE26BBT009,Vivaan Hiremath,M,7,2,2026,9.04,01fe26bbt009@unidb.edu.in,Gadag,Hosteller,Merit Silver
+1130,01FE26BBT010,Pragati Siddiqa,F,7,2,2026,7.74,01fe26bbt010@unidb.edu.in,Bengaluru,Day Scholar,Standard
+1131,01FE23BBT011,Ritesh Naik,M,7,8,2023,7.47,01fe23bbt011@unidb.edu.in,Belagavi,Hosteller,Standard
+1132,01FE24BBT012,Nidhi Naik,F,7,6,2024,8.47,01fe24bbt012@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1133,01FE26BBT013,Darshan Savadatti,M,7,2,2026,9.95,01fe26bbt013@unidb.edu.in,Hyderabad,Day Scholar,Merit Gold
+1134,01FE25BBT014,Rakshitha Rao,F,7,3,2025,7.77,01fe25bbt014@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1135,01FE23BBT015,Yash Iyer,M,7,7,2023,6.59,01fe23bbt015@unidb.edu.in,Davangere,Day Scholar,Standard
+1136,01FE25BBT016,Shreya Gowda,F,7,3,2025,7.55,01fe25bbt016@unidb.edu.in,Udupi,Day Scholar,Standard
+1137,01FE24BBT017,Darshan Gowda,M,7,6,2024,9.23,01fe24bbt017@unidb.edu.in,Haveri,Hosteller,Merit Gold
+1138,01FE25BBT018,Sneha Menon,F,7,3,2025,7.46,01fe25bbt018@unidb.edu.in,Kalaburagi,Day Scholar,Standard
+1139,01FE26BBT019,Varun Kamat,M,7,2,2026,7.89,01fe26bbt019@unidb.edu.in,Belagavi,Hosteller,Standard
+1140,01FE25BBT020,Chitra Chavan,F,7,4,2025,8.84,01fe25bbt020@unidb.edu.in,Mysuru,Hosteller,Merit Silver
+1141,01FE24BAR001,Deepak Rao,M,8,5,2024,8.79,01fe24bar001@unidb.edu.in,Hubballi,Hosteller,Merit Silver
+1142,01FE26BAR002,Tanvi Kamble,F,8,2,2026,8.09,01fe26bar002@unidb.edu.in,Davangere,Hosteller,Standard
+1143,01FE26BAR003,Hrishikesh Kamble,M,8,2,2026,8.6,01fe26bar003@unidb.edu.in,Dharwad,Day Scholar,Merit Silver
+1144,01FE26BAR004,Nikita Shinde,F,8,2,2026,7.7,01fe26bar004@unidb.edu.in,Hubballi,Day Scholar,Standard
+1145,01FE23BAR005,Rohan Kini,M,8,8,2023,6.92,01fe23bar005@unidb.edu.in,Mysuru,Day Scholar,Standard
+1146,01FE24BAR006,Tanvi Shetty,F,8,6,2024,9.01,01fe24bar006@unidb.edu.in,Davangere,Hosteller,Merit Silver
+1147,01FE23BAR007,Sagar Nandi,M,8,7,2023,9.11,01fe23bar007@unidb.edu.in,Haveri,Day Scholar,Merit Silver
+1148,01FE24BAR008,Bhoomika Jadhav,F,8,6,2024,9.95,01fe24bar008@unidb.edu.in,Vijayapura,Day Scholar,Merit Gold
+1149,01FE24BAR009,Anirudh Goudar,M,8,5,2024,9.28,01fe24bar009@unidb.edu.in,Udupi,Day Scholar,Merit Gold
+1150,01FE25BAR010,Spoorthi Verma,F,8,3,2025,6.58,01fe25bar010@unidb.edu.in,Shivamogga,Day Scholar,Standard
+1151,01FE24BAR011,Sagar Tambe,M,8,5,2024,7.13,01fe24bar011@unidb.edu.in,Ballari,Day Scholar,Standard
+1152,01FE23BAR012,Nandini Rao,F,8,8,2023,8.37,01fe23bar012@unidb.edu.in,Gadag,Day Scholar,Standard
+1153,01FE26BAR013,Kiran Mittal,M,8,2,2026,9.21,01fe26bar013@unidb.edu.in,Vijayapura,Hosteller,Merit Gold
+1154,01FE24BAR014,Sneha Agarwal,F,8,5,2024,9.14,01fe24bar014@unidb.edu.in,Pune,Day Scholar,Merit Silver
+1155,01FE23BAR015,Aryan Kamat,M,8,8,2023,8.28,01fe23bar015@unidb.edu.in,Mangaluru,Day Scholar,Standard
+1156,01FE25BAR016,Riya Kamat,F,8,4,2025,7.39,01fe25bar016@unidb.edu.in,Hubballi,Hosteller,Standard
+1157,01FE26BAR017,Aryan Katti,M,8,2,2026,8.31,01fe26bar017@unidb.edu.in,Hubballi,Hosteller,Standard
+1158,01FE23BAR018,Spoorthi Hegde,F,8,7,2023,8.21,01fe23bar018@unidb.edu.in,Haveri,Hosteller,Standard
+1159,01FE23BAR019,Nikhil Mathad,M,8,7,2023,8.35,01fe23bar019@unidb.edu.in,Mysuru,Day Scholar,Standard
+1160,01FE26BAR020,Isha Jadhav,F,8,2,2026,8.79,01fe26bar020@unidb.edu.in,Belagavi,Day Scholar,Merit Silver

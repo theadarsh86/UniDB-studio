@@ -1,0 +1,21 @@
+room_id,building,room_number,capacity,room_type
+CR101,Tech Park Block A,101,70,Smart Lecture Hall
+CR102,Tech Park Block A,102,70,Smart Lecture Hall
+LAB-DBMS,Tech Park Block A,204,40,Database Systems Lab
+LAB-OS,Tech Park Block A,205,40,Systems & OS Lab
+CR201,Main Academic Block B,201,65,Lecture Hall
+LAB-VLSI,Main Academic Block B,210,35,VLSI & Embedded Lab
+CR301,Innovation Hub C,301,80,AI Amphitheater
+LAB-GPU,Innovation Hub C,305,36,Deep Learning GPU Lab
+CR401,Workshop Complex D,104,60,CAD Lecture Hall
+LAB-THERM,Workshop Complex D,112,30,Thermodynamics Lab
+CR501,Heritage Block E,105,65,Structural Hall
+LAB-GEO,Heritage Block E,110,30,Geotechnical Lab
+CR601,Mechatronics Wing F,201,55,Automation Studio
+LAB-ROS,Mechatronics Wing F,208,32,ROS & Kinematics Lab
+CR701,Life Sciences Center G,102,50,Bio Seminar Hall
+LAB-GEN,Life Sciences Center G,109,28,Genomics Lab
+CR801,Design Studio H,101,45,Drafting Studio
+CR802,Design Studio H,202,45,Urban Design Studio
+AUD-MAIN,Central Auditorium,100,300,Main Auditorium
+SEM-01,Central Library Wing,302,120,Executive Seminar Hall

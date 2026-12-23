@@ -1,0 +1,49 @@
+course_code,title,dept_id,credits,recommended_sem
+26ECSC101,Data Structures & Algorithms,1,4,2
+26ECSC102,Discrete Mathematical Structures,1,4,2
+26ECSC201,Database Management System,1,4,3
+26ECSC202,Operating Systems Principles,1,4,3
+26ECSC301,Computer Networks & Protocols,1,3,5
+26ECSC401,Distributed Database Systems,1,4,7
+26EECE101,Digital Logic Design,2,4,2
+26EECE102,Signals & Systems,2,4,3
+26EECE201,Microcontrollers & Embedded IoT,2,4,4
+26EECE202,Analog Communication Systems,2,3,4
+26EECE301,CMOS VLSI Design,2,4,6
+26EECE401,Wireless 5G Networks,2,3,7
+26EADS101,Linear Algebra for Data Science,3,4,2
+26EADS102,Probability & Statistical Inference,3,4,3
+26EADS201,Machine Learning Foundations,3,4,4
+26EADS202,Data Mining & Warehousing,3,3,5
+26EADS301,Deep Learning Architectures,3,4,6
+26EADS401,Big Data & NoSQL Analytics,3,4,7
+26EMEC101,Engineering Mechanics,4,4,2
+26EMEC102,Engineering Thermodynamics,4,4,3
+26EMEC201,Fluid Mechanics & Machinery,4,4,4
+26EMEC202,Kinematics of Machines,4,3,4
+26EMEC301,Finite Element Analysis,4,4,6
+26EMEC401,Additive Manufacturing Systems,4,3,7
+26ECIV101,Strength of Materials,5,4,2
+26ECIV102,Surveying & Geomatics,5,3,3
+26ECIV201,Structural Analysis,5,4,4
+26ECIV202,Geotechnical Engineering,5,4,5
+26ECIV301,Transportation Planning,5,3,6
+26ECIV401,Smart Urban Infrastructure,5,3,7
+26EROB101,Sensors & Actuators,6,4,2
+26EROB102,Control Systems Engineering,6,4,3
+26EROB201,Robot Kinematics & Dynamics,6,4,4
+26EROB202,Embedded ROS Programming,6,4,5
+26EROB301,Autonomous Perception & SLAM,6,4,6
+26EROB401,Human-Robot Interaction,6,3,7
+26EBIO101,Cell Biology & Genetics,7,4,2
+26EBIO102,Biochemistry & Metabolism,7,4,3
+26EBIO201,Molecular Biology Techniques,7,4,4
+26EBIO202,Bioinformatics & Genomics,7,4,5
+26EBIO301,Bioprocess Engineering,7,3,6
+26EBIO401,Computational Systems Biology,7,4,7
+26EARC101,Architectural Design Studio I,8,4,2
+26EARC102,History of Built Environment,8,3,3
+26EARC201,Building Construction & Materials,8,4,4
+26EARC202,Climatology & Green Buildings,8,3,5
+26EARC301,Urban Design & Spatial Planning,8,4,6
+26EARC401,Parametric Architectural Systems,8,4,7
