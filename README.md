@@ -1,3 +1,10 @@
+- **Name:** Adarsh D Nandi
+- **USN:** 01FE25BCS100
+- **Roll No:** 220
+- **Semester / Division:** Semester III, Division B
+- **Department:** Computer Science & Engineering, KLE Technological University, Hubballi
+
+
 # UniDB Studio — Interactive University DBMS Workbench (26ECSC201)
 
 A zero-backend, GitHub Pages–ready interactive web studio demonstrating **every major Database Management System (DBMS) concept** (Chapters 1–8, CO1–CO5) on a real, prebuilt **1,007-row BCNF University Database** running live in the browser via **SQLite WebAssembly (`sql.js`)**.
