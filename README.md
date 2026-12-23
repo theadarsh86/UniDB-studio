@@ -48,12 +48,3 @@ Visitors to this repository can download the prebuilt **1,007-record University 
 6. **Ch 6 — Transaction Processing:** Live ACID SQLite Transaction Transfer Lab with Crash/Rollback injection, Interactive Transaction State Machine, and Precedence Graph Serializability & Recoverability (Strict / Cascadeless / Recoverable) Analyzer.
 7. **Ch 7 — Concurrency Control:** Interactive 2PL Simulator (Basic / Strict / Conservative 2PL, Lock Conversion, Wait-For Graph Deadlock Detection, Wait-Die/Wound-Wait) + Timestamp Ordering (TSO) Protocol Tracer.
 8. **Ch 8 — NoSQL & CAP Theorem:** Live Polyglot Explorer over the University dataset across all 4 models (Key-Value Redis, Document MongoDB, Column-Family Cassandra, Interactive SVG Graph Neo4j) + 3-Node Distributed CAP Theorem Partition Simulator.
-
----
-
-## 30-Second Deployment to GitHub Pages
-
-1. Create a new public GitHub repository (e.g., `unidb-studio`).
-2. Unzip `UniDB_Studio_GitHubPages.zip` and upload all files/folders directly to the repository root (`index.html` must sit at the root).
-3. Go to **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `root`) → Save**.
-4. Your interactive DBMS workbench will be live at `https://<your-username>.github.io/<repo-name>/` within ~60 seconds.
