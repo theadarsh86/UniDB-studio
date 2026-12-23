@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniDB Studio — Interactive University DBMS Workbench (26ECSC201)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js"></script>
+</head>
+<body>
+  <canvas id="gpu-bg-canvas"></canvas>
+  <div class="ambient-mesh"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <div class="brand-icon">DB</div>
+          <div>
+            <div class="brand-title">UniDB <span>Studio</span></div>
+            <div class="brand-sub">26ECSC201 • Complete DBMS Lab</div>
+          </div>
+        </div>
+        <div class="db-live-pill" id="engine-status-pill">
+          <span class="pulse-dot"></span>
+          <span id="engine-status-text">Booting SQLite WASM...</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Command Center</div>
+        <button class="nav-item active" data-target="sec-overview">
+          <span class="nav-badge">HUB</span> Overview &amp; Syllabus Map
+        </button>
+        <button class="nav-item" data-target="sec-downloads">
+          <span class="nav-badge">DL</span> Download Reference DB
+        </button>
+
+        <div class="nav-section-label">Unit I — Modeling &amp; SQL</div>
+        <button class="nav-item" data-target="sec-ch1">
+          <span class="nav-badge">CH1</span> ER Model &amp; 3-Schema
+        </button>
+        <button class="nav-item" data-target="sec-ch2">
+          <span class="nav-badge">CH2</span> Relational Model &amp; Algebra
+        </button>
+        <button class="nav-item" data-target="sec-ch3">
+          <span class="nav-badge">CH3</span> SQL Studio, CRUD &amp; Optimizer
+        </button>
+
+        <div class="nav-section-label">Unit II — Design &amp; Internals</div>
+        <button class="nav-item" data-target="sec-ch4">
+          <span class="nav-badge">CH4</span> Normalization &amp; FD Engine
+        </button>
+        <button class="nav-item" data-target="sec-ch5">
+          <span class="nav-badge">CH5</span> B+ Tree Indexing &amp; Hashing
+        </button>
+        <button class="nav-item" data-target="sec-ch6">
+          <span class="nav-badge">CH6</span> Transactions &amp; Serializability
+        </button>
+
+        <div class="nav-section-label">Unit III — Concurrency &amp; NoSQL</div>
+        <button class="nav-item" data-target="sec-ch7">
+          <span class="nav-badge">CH7</span> 2PL, Deadlocks &amp; TSO
+        </button>
+        <button class="nav-item" data-target="sec-ch8">
+          <span class="nav-badge">CH8</span> NoSQL Models &amp; CAP Lab
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-emerald btn-sm" onclick="downloadLiveSQLite()">⬇ Download university.sqlite</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDatabase()">↺ Reset Reference DB</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+          <span class="topbar-title" id="topbar-title">Overview &amp; Syllabus Command Center</span>
+          <span class="topbar-co" id="topbar-co">CO1 – CO5</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('sec-ch3')">⚡ Open SQL Studio</button>
+          <button class="btn btn-primary btn-sm" onclick="navigateTo('sec-downloads')">⬇ Download DB Pack</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+
+        <!-- ============================================================ -->
+        <!-- SECTION 0: OVERVIEW HUB -->
+        <!-- ============================================================ -->
+        <section class="module-section active" id="sec-overview">
+          <div class="hero-banner">
+            <h1>University DBMS Interactive Laboratory</h1>
+            <p>
+              A live, browser-native relational &amp; NoSQL database workbench backed by a prebuilt <strong>1,007-record BCNF University Database</strong> running on real SQLite WebAssembly. Explore ER diagrams, Relational Algebra, SQL Query Optimization, BCNF Decomposition, Animated B+ Trees, Hashing, ACID Rollbacks, Conflict Serializability, 2PL Deadlocks, Timestamp Ordering, and Polyglot NoSQL + CAP Theorem — zero server required.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('sec-ch3')">Launch Live SQL Studio</button>
+              <button class="btn btn-cyan" onclick="navigateTo('sec-ch1')">Inspect ER Diagram</button>
+              <button class="btn btn-emerald" onclick="downloadLiveSQLite()">⬇ Download Prebuilt .sqlite</button>
+              <button class="btn btn-outline" onclick="downloadMySQLDump()">⬇ Download MySQL .sql Dump</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Live Total Records</div>
+              <div class="kpi-value text-violet" id="kpi-total-rows">1,007</div>
+              <div class="kpi-meta">Across 9 BCNF normalized tables</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Students &amp; Enrollments</div>
+              <div class="kpi-value text-cyan" id="kpi-students-enroll">160 / 480</div>
+              <div class="kpi-meta">8 Departments • 48 Courses • 64 Sections</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">DB Objects Prebuilt</div>
+              <div class="kpi-value text-emerald">4V • 5I • 1T</div>
+              <div class="kpi-meta">4 SQL Views • 5 Secondary Indexes • 1 Trigger</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Syllabus Coverage</div>
+              <div class="kpi-value text-amber">8 / 8 Ch</div>
+              <div class="kpi-meta">100% CO1–CO5 (26ECSC201)</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Live University Table Explorer</div>
+                <span class="badge badge-cyan">Live SQLite Count</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Table</th><th>Rows</th><th>Primary Key</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="overview-table-stats"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Department Analytics (Live SQL View)</div>
+                <span class="badge badge-green">v_department_analytics</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Dept</th><th>Students</th><th>Avg CGPA</th><th>Faculty</th><th>Courses</th></tr>
+                  </thead>
+                  <tbody id="overview-dept-stats"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Complete 8-Chapter Interactive Syllabus Matrix</div>
+              <span class="badge badge-violet">Click any chapter to launch</span>
+            </div>
+            <div class="grid-4" id="syllabus-launch-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SECTION: DOWNLOAD HUB -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-downloads">
+          <div class="card card-accent">
+            <div class="card-header">
+              <div class="card-title">Reference University Database — Download &amp; Export Center</div>
+              <span class="badge badge-green">1,007 Prebuilt Rows • BCNF</span>
+            </div>
+            <p class="card-sub">
+              Download the exact prebuilt database files stored inside this GitHub repository, OR export your live in-memory modified SQLite database after running custom INSERT/UPDATE/DELETE statements.
+            </p>
+            <div class="grid-3">
+              <div class="kpi-card">
+                <div class="kpi-label">SQLite 3 Binary (Live Snapshot)</div>
+                <div class="kpi-value text-emerald" style="font-size:20px;">university.sqlite</div>
+                <p class="kpi-meta" style="margin:8px 0 14px;">Includes your current live edits! Opens natively in DB Browser for SQLite, DBeaver, or VS Code.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-emerald btn-sm" onclick="downloadLiveSQLite()">⬇ Download Live .sqlite</button>
+                  <a class="btn btn-outline btn-sm" href="database/university.sqlite" download>Repo Original</a>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">MySQL 8.0+ Complete Dump</div>
+                <div class="kpi-value text-cyan" style="font-size:20px;">university_mysql.sql</div>
+                <p class="kpi-meta" style="margin:8px 0 14px;">Full DDL + 1,007 INSERTs + Indexes + Views. Import with <code>mysql -u root -p &lt; university_mysql.sql</code>.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-cyan btn-sm" onclick="downloadMySQLDump()">⬇ Download MySQL .sql</button>
+                  <a class="btn btn-outline btn-sm" href="database/university_mysql.sql" download>Direct Repo File</a>
+                </div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">JSON &amp; SQLite SQL Dump</div>
+                <div class="kpi-value text-violet" style="font-size:20px;">JSON / SQLite SQL</div>
+                <p class="kpi-meta" style="margin:8px 0 14px;">Structured JSON for NoSQL/Python labs or raw SQLite script for classroom testing.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="downloadLiveJSON()">⬇ Download .json</button>
+                  <a class="btn btn-outline btn-sm" href="database/university_sqlite.sql" download>SQLite .sql</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Download Individual CSV Tables</div>
+                <span class="badge badge-cyan">Live Export</span>
+              </div>
+              <p class="card-sub">Export any of the 9 tables directly as RFC-4180 CSV (reflects live CRUD changes).</p>
+              <div class="chip-row" id="csv-download-buttons"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Upload Custom SQLite Database</div>
+                <span class="badge badge-amber">Bring Your Own .sqlite</span>
+              </div>
+              <p class="card-sub">Load any local <code>.sqlite</code> or <code>.db</code> file into this browser workbench to inspect tables and run queries immediately.</p>
+              <input type="file" id="upload-sqlite-input" accept=".sqlite,.db,.sqlite3" style="margin-bottom:12px;" />
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="resetDatabase()">↺ Restore Prebuilt UniversityDB</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 1: ER MODEL & THREE-SCHEMA ARCHITECTURE -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch1">
+          <div class="subtabs" data-group="ch1">
+            <button class="subtab-btn active" data-tab="ch1-er">Interactive ER Diagram (Elmasri-Navathe)</button>
+            <button class="subtab-btn" data-tab="ch1-schema">Three-Schema Architecture &amp; Data Independence</button>
+            <button class="subtab-btn" data-tab="ch1-filevsdb">DBMS vs Traditional File System</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch1-er">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">University Entity-Relationship Diagram (Click Any Node to Inspect)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <span class="badge badge-violet">Strong Entity</span>
+                  <span class="badge badge-amber">Double Border = Weak Entity</span>
+                  <span class="badge badge-cyan">Diamond = Relationship (1:1, 1:N, M:N)</span>
+                </div>
+              </div>
+              <div class="svg-stage" id="er-svg-container" style="min-height:470px;"></div>
+            </div>
+            <div class="card" id="er-inspector-card">
+              <div class="card-header">
+                <div class="card-title" id="er-inspector-title">Click any Entity or Relationship above</div>
+                <span class="badge badge-cyan" id="er-inspector-badge">ER Inspector</span>
+              </div>
+              <div id="er-inspector-body" class="card-sub" style="margin-bottom:0;">
+                Inspect primary keys, candidate keys, foreign keys, composite/multivalued/derived attributes, participation constraints (Total vs Partial), and live row counts from SQLite.
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch1-schema">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Three-Schema ANSI/SPARC Architecture</div>
+                  <span class="badge badge-violet">Click Layer to Inspect</span>
+                </div>
+                <div class="schema-layer active" onclick="selectSchemaLayer('external', this)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>1. External Level (User Views)</strong>
+                    <span class="badge badge-cyan">v_attendance_eligibility / v_honors_roll</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">Tailored virtual schemas for Students, Faculty, and Registrar — hides sensitive fields like faculty salaries.</p>
+                </div>
+                <div class="schema-layer" onclick="selectSchemaLayer('conceptual', this)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>2. Conceptual Level (Logical Schema)</strong>
+                    <span class="badge badge-violet">9 BCNF Tables &amp; Constraints</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">Describes all university entities, data types, relationships, CHECK constraints, and referential integrity.</p>
+                </div>
+                <div class="schema-layer" onclick="selectSchemaLayer('internal', this)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>3. Internal Level (Physical Storage)</strong>
+                    <span class="badge badge-green">B+ Trees • 4KB Pages • Indexes</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">Physical disk pages, B-Tree index layout (<code>idx_students_dept_cgpa</code>), hashing, and buffer pool.</p>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+                  <button class="btn btn-cyan btn-sm" onclick="demoDataIndependence('physical')">Test Physical Data Independence</button>
+                  <button class="btn btn-primary btn-sm" onclick="demoDataIndependence('logical')">Test Logical Data Independence</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title" id="schema-detail-title">External View Output (Live SQLite)</div>
+                </div>
+                <div id="schema-detail-output" class="console-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch1-filevsdb">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">DBMS Approach vs Traditional File-Based Systems</div>
+                <span class="badge badge-green">CO1 • TLO1</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Dimension</th><th>Traditional File System (Flat CSV/TXT)</th><th>UniDB Relational DBMS</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Redundancy &amp; Inconsistency</strong></td><td>Department &amp; student info duplicated in every exam/fee file</td><td>Normalized to BCNF across 9 linked tables via Foreign Keys</td></tr>
+                    <tr><td><strong>Program-Data Independence</strong></td><td>Changing column layout breaks every application script</td><td>3-Schema Architecture insulates External Views from storage changes</td></tr>
+                    <tr><td><strong>Integrity Constraints</strong></td><td>Manual validation code scattered across scripts</td><td>Enforced centrally by engine (`CHECK`, `UNIQUE`, `FK`, `TRIGGER`)</td></tr>
+                    <tr><td><strong>Concurrent Access</strong></td><td>File locking causes lost updates &amp; corrupt files</td><td>ACID Transactions, 2PL Locking &amp; Timestamp Ordering</td></tr>
+                    <tr><td><strong>Querying &amp; Indexing</strong></td><td>Full linear file scan `O(N)` for every search</td><td>B+ Tree indexes `O(log N)` &amp; declarative SQL optimizer</td></tr>
+                    <tr><td><strong>When NOT to use a DBMS</strong></td><td colspan="2">Tiny static single-user config files, hard real-time embedded loops with strict microsecond budgets, or throwaway scripts.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 2: RELATIONAL MODEL & RELATIONAL ALGEBRA -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch2">
+          <div class="subtabs" data-group="ch2">
+            <button class="subtab-btn active" data-tab="ch2-ra">Live Relational Algebra Playground</button>
+            <button class="subtab-btn" data-tab="ch2-mapping">7-Step ER-to-Relational Mapping</button>
+            <button class="subtab-btn" data-tab="ch2-constraints">Live Integrity &amp; Update Violation Sandbox</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch2-ra">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Interactive Relational Algebra Evaluator (Live on 1,007 Rows)</div>
+                <span class="badge badge-cyan">σ • π • ⋈ • ⟕ • ∪ • − • ∩ • ÷</span>
+              </div>
+              <p class="card-sub">Pick any unary, binary, outer-join, or division Relational Algebra expression to inspect its symbolic tree, equivalent SQL translation, and live output tuples.</p>
+              <div class="chip-row" id="ra-preset-chips"></div>
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="console-box" id="ra-formula-box">Select an operation above...</div>
+                <div class="console-box" id="ra-sql-box">Equivalent SQL will appear here...</div>
+              </div>
+              <div id="ra-meta-bar" style="margin-bottom:10px;font-size:12.5px;color:var(--text-muted);"></div>
+              <div class="table-scroll" id="ra-result-table"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch2-mapping">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Elmasri-Navathe 7-Step ER-to-Relational Mapping Algorithm</div>
+                <span class="badge badge-violet">Applied to UniversityDB</span>
+              </div>
+              <div class="chip-row" id="mapping-step-buttons"></div>
+              <div id="mapping-step-content" class="console-box"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch2-constraints">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Live Update Operations &amp; Constraint Violation Tester</div>
+                <span class="badge badge-red">PRAGMA foreign_keys = ON</span>
+              </div>
+              <p class="card-sub">Execute intentionally invalid `INSERT`, `UPDATE`, and `DELETE` operations directly on the live SQLite engine to observe which Relational Model Constraint blocks them.</p>
+              <div class="chip-row" id="constraint-test-buttons"></div>
+              <div id="constraint-test-result"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 3: SQL STUDIO, CRUD & QUERY OPTIMIZER -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch3">
+          <div class="subtabs" data-group="ch3">
+            <button class="subtab-btn active" data-tab="ch3-sql">Live SQL Studio (SQLite WASM)</button>
+            <button class="subtab-btn" data-tab="ch3-crud">Visual CRUD Manager</button>
+            <button class="subtab-btn" data-tab="ch3-opt">Query Processing &amp; Selinger Optimizer</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch3-sql">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Live SQL Query Editor &amp; Execution Engine</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="runEditorSQL()">▶ Run Query (Ctrl+Enter)</button>
+                  <button class="btn btn-cyan btn-sm" onclick="runExplainPlan()">🔍 EXPLAIN QUERY PLAN</button>
+                  <button class="btn btn-outline btn-sm" onclick="exportLastQueryCSV()">⬇ Export Result CSV</button>
+                </div>
+              </div>
+              <div class="chip-row" id="sql-preset-chips"></div>
+              <textarea id="sql-editor" class="code-editor" spellcheck="false">SELECT s.usn, s.full_name, d.dept_code, s.cgpa,
+       COUNT(e.enrollment_id) AS courses_taken,
+       ROUND(AVG(e.classes_attended * 100.0 / e.classes_held), 1) AS avg_attendance_pct
+FROM students s
+JOIN departments d ON s.dept_id = d.dept_id
+JOIN enrollments e ON s.student_id = e.student_id
+GROUP BY s.student_id
+HAVING s.cgpa >= 9.0
+ORDER BY s.cgpa DESC
+LIMIT 25;</textarea>
+              <div id="sql-status-bar" style="margin:10px 0;font-size:12.5px;color:var(--emerald);">Ready.</div>
+              <div class="table-scroll" id="sql-output-container"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch3-crud">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">CREATE / UPDATE Student Record</div>
+                  <span class="badge badge-green">Live SQLite Persistence</span>
+                </div>
+                <form id="crud-student-form" onsubmit="handleCrudSubmit(event)">
+                  <div class="grid-2" style="gap:12px;">
+                    <div>
+                      <label class="form-label">USN (Unique)</label>
+                      <input id="crud-usn" placeholder="01FE25BCS999" required />
+                    </div>
+                    <div>
+                      <label class="form-label">Full Name</label>
+                      <input id="crud-name" placeholder="Adarsh Nandi" required />
+                    </div>
+                    <div>
+                      <label class="form-label">Department</label>
+                      <select id="crud-dept">
+                        <option value="1">1 — CSE</option>
+                        <option value="2">2 — ECE</option>
+                        <option value="3">3 — AIDS</option>
+                        <option value="4">4 — MECH</option>
+                        <option value="5">5 — CIVIL</option>
+                        <option value="6">6 — ROBO</option>
+                        <option value="7">7 — BIOT</option>
+                        <option value="8">8 — ARCH</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="form-label">Semester (1–8)</label>
+                      <input id="crud-sem" type="number" min="1" max="8" value="3" required />
+                    </div>
+                    <div>
+                      <label class="form-label">CGPA (0.0–10.0)</label>
+                      <input id="crud-cgpa" type="number" step="0.01" min="0" max="10" value="8.85" required />
+                    </div>
+                    <div>
+                      <label class="form-label">City</label>
+                      <input id="crud-city" value="Hubballi" required />
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;margin-top:16px;">
+                    <button type="submit" class="btn btn-primary btn-sm">+ Insert New Student</button>
+                    <button type="button" class="btn btn-cyan btn-sm" onclick="handleCrudUpdate()">✎ Update CGPA by USN</button>
+                  </div>
+                </form>
+                <div id="crud-feedback" style="margin-top:12px;"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Live Students Table (Search &amp; Delete)</div>
+                  <input id="crud-search" placeholder="Filter by name, USN, dept..." style="max-width:210px;padding:6px 10px;" oninput="renderCrudTable()" />
+                </div>
+                <div class="table-scroll" style="max-height:330px;">
+                  <table class="data-table">
+                    <thead><tr><th>USN</th><th>Name</th><th>Dept</th><th>CGPA</th><th>Del</th></tr></thead>
+                    <tbody id="crud-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch3-opt">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Query Optimization &amp; Selinger Cost-Based Optimizer Lab</div>
+                <span class="badge badge-amber">Heuristic Pushdown + Cost Model</span>
+              </div>
+              <p class="card-sub">
+                Compare an unoptimized canonical Relational Algebra plan against a heuristically optimized plan (Push Selection <code>σ</code> &amp; Projection <code>π</code> below Join <code>⋈</code>) using actual tuple cardinalities from our live UniversityDB!
+              </p>
+              <div class="chip-row" id="opt-scenario-chips"></div>
+              <div class="grid-2" style="margin-bottom:16px;">
+                <div class="card" style="margin-bottom:0;border-color:rgba(251,113,133,0.38);">
+                  <div class="card-header">
+                    <div class="card-title text-rose">Plan A: Naive Unoptimized Tree</div>
+                    <span class="badge badge-red" id="opt-naive-cost">High Cost</span>
+                  </div>
+                  <div class="svg-stage" id="opt-naive-svg" style="min-height:240px;"></div>
+                </div>
+                <div class="card" style="margin-bottom:0;border-color:rgba(52,211,153,0.4);">
+                  <div class="card-header">
+                    <div class="card-title text-emerald">Plan B: Selinger Optimized Tree</div>
+                    <span class="badge badge-green" id="opt-best-cost">Optimal Cost</span>
+                  </div>
+                  <div class="svg-stage" id="opt-best-svg" style="min-height:240px;"></div>
+                </div>
+              </div>
+              <div class="console-box" id="opt-analysis-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 4: NORMALIZATION & FD ENGINE -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch4">
+          <div class="subtabs" data-group="ch4">
+            <button class="subtab-btn active" data-tab="ch4-solver">Algorithmic FD &amp; BCNF Decomposition Solver</button>
+            <button class="subtab-btn" data-tab="ch4-anomalies">Update / Insert / Delete Anomalies Demo</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch4-solver">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Functional Dependency, Closure, Candidate Keys, Minimal Cover &amp; BCNF Engine</div>
+                <span class="badge badge-violet">CO3 • Live Algorithm</span>
+              </div>
+              <p class="card-sub">Load University or 26ECSC201 syllabus exam schemas (or enter your own attributes and FDs) to run real Armstrong-axiom closure, key discovery, minimal cover, normal form diagnosis, and lossless BCNF decomposition.</p>
+              <div class="chip-row" id="fd-preset-chips"></div>
+              <div class="grid-3" style="margin-bottom:14px;">
+                <div>
+                  <label class="form-label">Relation Attributes R (comma-separated)</label>
+                  <input id="fd-attrs" value="A,B,C,D,E,F,G,H" />
+                </div>
+                <div>
+                  <label class="form-label">Functional Dependencies F (semicolon-separated)</label>
+                  <input id="fd-deps" value="B,C -> A,D; E -> F,H; F -> G,H" />
+                </div>
+                <div>
+                  <label class="form-label">Compute Closure for X (optional)</label>
+                  <input id="fd-closure-input" value="B,C,E" />
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="runFDSolver()">⚡ Analyze Schema &amp; Decompose to BCNF</button>
+              <div id="fd-results-grid" style="margin-top:18px;"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch4-anomalies">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Why Normalization Matters: Unnormalized vs BCNF UniversityDB</div>
+                <span class="badge badge-amber">Informal Design Guidelines</span>
+              </div>
+              <div class="chip-row">
+                <button class="chip active" onclick="showAnomaly('insert', this)">1. Insertion Anomaly</button>
+                <button class="chip" onclick="showAnomaly('update', this)">2. Update Anomaly</button>
+                <button class="chip" onclick="showAnomaly('delete', this)">3. Deletion Anomaly</button>
+                <button class="chip" onclick="showAnomaly('spurious', this)">4. Spurious Tuples (Lossy Join)</button>
+              </div>
+              <div id="anomaly-demo-output"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 5: INDEXING (B+ TREE) & HASHING -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch5">
+          <div class="subtabs" data-group="ch5">
+            <button class="subtab-btn active" data-tab="ch5-btree">Animated B+ Tree Index Visualizer</button>
+            <button class="subtab-btn" data-tab="ch5-hash">Hashing &amp; Collision Resolution Lab</button>
+            <button class="subtab-btn" data-tab="ch5-bench">Live SQLite Index vs Full Scan</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch5-btree">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Interactive B+ Tree Index Simulator (Order 4 • Leaf Sibling Links)</div>
+                <span class="badge badge-emerald" id="btree-metrics-badge">Height: 2 • Disk I/O: O(log N)</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px;">
+                <div style="width:140px;">
+                  <label class="form-label">Student ID Key</label>
+                  <input id="btree-key-input" type="number" value="1042" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="btreeInsertUI()">+ Insert Key</button>
+                <button class="btn btn-cyan btn-sm" onclick="btreeSearchUI()">🔍 Search Key</button>
+                <div style="width:110px;">
+                  <label class="form-label">Range Low</label>
+                  <input id="btree-range-lo" type="number" value="1010" />
+                </div>
+                <div style="width:110px;">
+                  <label class="form-label">Range High</label>
+                  <input id="btree-range-hi" type="number" value="1055" />
+                </div>
+                <button class="btn btn-emerald btn-sm" onclick="btreeRangeUI()">⇄ Leaf Range Scan</button>
+                <button class="btn btn-outline btn-sm" onclick="btreeLoadSample()">Load 18 University IDs</button>
+                <button class="btn btn-outline btn-sm" onclick="btreeClear()">Clear</button>
+              </div>
+              <div class="svg-stage" id="btree-svg-container" style="min-height:330px;"></div>
+              <div class="console-box" id="btree-log" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch5-hash">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Static Hashing &amp; Collision Resolution Simulator</div>
+                <span class="badge badge-cyan" id="hash-load-badge">Load Factor α = 0.00</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;">
+                <div style="width:185px;">
+                  <label class="form-label">Collision Resolution</label>
+                  <select id="hash-method" onchange="hashResetAndRebuild()">
+                    <option value="chaining">Separate Chaining</option>
+                    <option value="linear">Linear Probing</option>
+                    <option value="quadratic">Quadratic Probing</option>
+                    <option value="double">Double Hashing (h2 = 7 - k%7)</option>
+                  </select>
+                </div>
+                <div style="width:120px;">
+                  <label class="form-label">Table Size M</label>
+                  <select id="hash-size" onchange="hashResetAndRebuild()">
+                    <option value="11" selected>11 (Prime)</option>
+                    <option value="13">13 (Prime)</option>
+                    <option value="17">17 (Prime)</option>
+                  </select>
+                </div>
+                <div style="width:140px;">
+                  <label class="form-label">Insert Roll Key</label>
+                  <input id="hash-key-input" type="number" value="1024" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="hashInsertUI()">+ Hash &amp; Insert</button>
+                <button class="btn btn-cyan btn-sm" onclick="hashDemoBatch()">Insert 8 Colliding Keys</button>
+                <button class="btn btn-outline btn-sm" onclick="hashClear()">Reset Table</button>
+              </div>
+              <div class="hash-grid" id="hash-grid-container"></div>
+              <div class="console-box" id="hash-trace-log" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch5-bench">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Live SQLite Index Comparison (Primary vs Secondary vs Full Scan)</div>
+                <button class="btn btn-primary btn-sm" onclick="runIndexBenchmark()">▶ Run Live Engine Benchmark</button>
+              </div>
+              <p class="card-sub">Executes real queries against our 1,007-row SQLite database and inspects SQLite's actual query planner decisions (<code>SCAN</code> vs <code>SEARCH USING INDEX</code> vs <code>COVERING INDEX</code>).</p>
+              <div id="index-bench-output"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 6: TRANSACTIONS, ACID & SERIALIZABILITY -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch6">
+          <div class="subtabs" data-group="ch6">
+            <button class="subtab-btn active" data-tab="ch6-acid">Live ACID Transfer &amp; State Machine</button>
+            <button class="subtab-btn" data-tab="ch6-serial">Precedence Graph &amp; Serializability Analyzer</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch6-acid">
+            <div class="grid-2">
+              <div class="card card-accent">
+                <div class="card-header">
+                  <div class="card-title">Live SQLite ACID Fee &amp; Scholarship Transfer</div>
+                  <span class="badge badge-green">BEGIN → COMMIT / ROLLBACK</span>
+                </div>
+                <p class="card-sub">Runs an actual SQLite transaction on <code>fee_accounts</code>. Toggle crash injection to prove Atomicity &amp; Consistency rollback.</p>
+                <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+                  <div>
+                    <label class="form-label">From Student ID</label>
+                    <input id="acid-from" type="number" value="1001" />
+                  </div>
+                  <div>
+                    <label class="form-label">To Student ID</label>
+                    <input id="acid-to" type="number" value="1002" />
+                  </div>
+                  <div>
+                    <label class="form-label">Transfer Amount (₹)</label>
+                    <input id="acid-amt" type="number" value="5000" />
+                  </div>
+                  <div>
+                    <label class="form-label">Failure Mode</label>
+                    <select id="acid-mode">
+                      <option value="commit">Normal Execution (COMMIT)</option>
+                      <option value="crash">Simulate Mid-Tx Crash (ROLLBACK)</option>
+                      <option value="constraint">Exceed Balance (CHECK Violation)</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="runAcidTransfer()">▶ Execute SQLite Transaction</button>
+                <div id="acid-accounts-view" style="margin-top:14px;"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Transaction State Machine &amp; WAL Log</div>
+                  <span class="badge badge-cyan" id="tx-state-badge">IDLE</span>
+                </div>
+                <div class="svg-stage" id="tx-state-svg" style="min-height:175px;margin-bottom:12px;"></div>
+                <div class="console-box" id="acid-wal-log" style="max-height:190px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch6-serial">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Conflict Serializability, Precedence Graph &amp; Recoverability Checker</div>
+                <span class="badge badge-violet">CO4/CO5 • Syllabus Schedules Included</span>
+              </div>
+              <div class="chip-row" id="schedule-preset-chips"></div>
+              <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <input id="schedule-input" style="flex:1;min-width:260px;font-family:var(--font-mono);" value="r1(x); r2(z); r1(z); r3(x); r3(y); w1(x); w3(y); r2(y); w2(z); w2(y); c1; c3; c2" />
+                <button class="btn btn-primary btn-sm" onclick="analyzeScheduleUI()">⚡ Build Precedence Graph</button>
+              </div>
+              <div class="grid-2">
+                <div class="svg-stage" id="precedence-svg-container" style="min-height:280px;"></div>
+                <div class="console-box" id="serializability-report"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 7: CONCURRENCY CONTROL (2PL, DEADLOCKS, TSO) -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch7">
+          <div class="subtabs" data-group="ch7">
+            <button class="subtab-btn active" data-tab="ch7-2pl">Two-Phase Locking (2PL) &amp; Deadlock Lab</button>
+            <button class="subtab-btn" data-tab="ch7-tso">Timestamp Ordering (TSO) Protocol Tracer</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch7-2pl">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Interactive 2PL Lock Manager &amp; Wait-For Graph Deadlock Detector</div>
+                <span class="badge badge-amber" id="twopl-status-badge">Ready</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px;">
+                <div style="width:200px;">
+                  <label class="form-label">2PL Variant</label>
+                  <select id="twopl-variant" onchange="init2PLScenario()">
+                    <option value="strict">Strict 2PL (Hold X-locks till Commit)</option>
+                    <option value="basic">Basic 2PL (Growing &amp; Shrinking)</option>
+                    <option value="conservative">Conservative 2PL (Pre-lock All — No Deadlock)</option>
+                  </select>
+                </div>
+                <div style="width:240px;">
+                  <label class="form-label">Scenario</label>
+                  <select id="twopl-scenario" onchange="init2PLScenario()">
+                    <option value="deadlock">Classic Deadlock (T1 &amp; T2 Lock Upgrade Cycle)</option>
+                    <option value="waitdie">Deadlock Prevention: Wait-Die (Older Waits)</option>
+                    <option value="woundwait">Deadlock Prevention: Wound-Wait (Older Preempts)</option>
+                    <option value="clean">Clean Concurrent Shared Reads → Exclusive Write</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="step2PL()">⏭ Step Next Op</button>
+                <button class="btn btn-cyan btn-sm" onclick="runAll2PL()">▶ Run Full Trace</button>
+                <button class="btn btn-outline btn-sm" onclick="init2PLScenario()">↺ Reset</button>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="svg-stage" id="wfg-svg-container" style="min-height:240px;margin-bottom:12px;"></div>
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead><tr><th>Data Item</th><th>Lock Mode</th><th>Holders</th><th>Waiting Queue</th></tr></thead>
+                      <tbody id="lock-table-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="console-box" id="twopl-trace-log" style="min-height:360px;max-height:420px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch7-tso">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Basic Timestamp Ordering (TSO) Protocol Simulator</div>
+                <span class="badge badge-cyan">Tracks R-TS(X) &amp; W-TS(X)</span>
+              </div>
+              <div class="chip-row" id="tso-preset-chips"></div>
+              <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <input id="tso-input" style="flex:1;min-width:260px;font-family:var(--font-mono);" value="r2(z); r2(y); w2(y); r3(y); r3(z); r1(x); w1(x); w3(y); w3(z); r2(x); r1(y); w1(y); w2(x)" />
+                <button class="btn btn-primary btn-sm" onclick="runTSO()">▶ Execute TSO Protocol</button>
+              </div>
+              <div id="tso-result-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 8: NOSQL MODELS & CAP THEOREM -->
+        <!-- ============================================================ -->
+        <section class="module-section" id="sec-ch8">
+          <div class="subtabs" data-group="ch8">
+            <button class="subtab-btn active" data-tab="ch8-models">4 NoSQL Data Models (Live University Data)</button>
+            <button class="subtab-btn" data-tab="ch8-graph">Interactive Graph DB (Neo4j Cypher Explorer)</button>
+            <button class="subtab-btn" data-tab="ch8-cap">Interactive CAP Theorem Cluster Lab</button>
+          </div>
+
+          <div class="subtab-panel active" id="ch8-models">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">1. Key-Value Model (Redis Style)</div>
+                  <span class="badge badge-rose">O(1) Lookup</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-bottom:10px;">
+                  <input id="kv-key-input" value="student:1001" />
+                  <button class="btn btn-primary btn-sm" onclick="runKVLookup()">GET</button>
+                </div>
+                <div class="console-box" id="kv-output"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">2. Document Model (MongoDB Style)</div>
+                  <span class="badge badge-green">Embedded Transcript JSON</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-bottom:10px;">
+                  <select id="doc-dept-filter" onchange="runDocumentQuery()">
+                    <option value="CSE">dept: "CSE", cgpa &gt;= 9.0</option>
+                    <option value="AIDS">dept: "AIDS", cgpa &gt;= 8.5</option>
+                    <option value="ECE">dept: "ECE", cgpa &gt;= 8.5</option>
+                    <option value="ALL">All Departments (Top 3)</option>
+                  </select>
+                </div>
+                <div class="console-box" id="doc-output" style="max-height:260px;overflow-y:auto;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">3. Column-Family Model (Apache Cassandra Wide-Column Store)</div>
+                <span class="badge badge-cyan">Partition Key: dept_code • Clustering Key: usn</span>
+              </div>
+              <div class="chip-row" id="cassandra-dept-chips"></div>
+              <div class="table-scroll" id="cassandra-output"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch8-graph">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">4. Graph Database Model (Neo4j / Cypher Course Prerequisite &amp; Faculty Network)</div>
+                <span class="badge badge-violet">Nodes &amp; Directed Relationships</span>
+              </div>
+              <div class="chip-row" id="graph-query-chips"></div>
+              <div class="console-box" id="cypher-code-box" style="margin-bottom:14px;"></div>
+              <div class="svg-stage" id="graph-nosql-svg" style="min-height:380px;"></div>
+            </div>
+          </div>
+
+          <div class="subtab-panel" id="ch8-cap">
+            <div class="card card-accent">
+              <div class="card-header">
+                <div class="card-title">Distributed University Cluster — CAP Theorem Trade-off Simulator</div>
+                <span class="badge badge-amber" id="cap-mode-badge">Mode: CP (Consistency + Partition Tolerance)</span>
+              </div>
+              <p class="card-sub">
+                Simulate a 3-node distributed replica cluster for student CGPA updates. Trigger a <strong>Network Partition (P)</strong> isolating Node C (Mumbai), then write a grade update to Node A (Hubballi) and read from Node C to observe <strong>CP vs AP</strong> behavior live.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px;">
+                <div style="width:220px;">
+                  <label class="form-label">System Guarantee Mode</label>
+                  <select id="cap-mode-select" onchange="updateCapUI()">
+                    <option value="CP">CP — Strong Consistency (Rejects Partitioned Reads/Writes)</option>
+                    <option value="AP">AP — High Availability (Allows Stale Reads → Eventual Sync)</option>
+                  </select>
+                </div>
+                <div style="width:150px;">
+                  <label class="form-label">New CGPA for 1001</label>
+                  <input id="cap-new-val" type="number" step="0.01" value="9.65" />
+                </div>
+                <button class="btn btn-rose btn-sm" id="cap-partition-btn" onclick="toggleCapPartition()">⚡ Trigger Network Partition</button>
+                <button class="btn btn-primary btn-sm" onclick="capWriteNodeA()">✎ Write to Node A</button>
+                <button class="btn btn-cyan btn-sm" onclick="capReadNodeC()">🔍 Read from Node C</button>
+                <button class="btn btn-emerald btn-sm" onclick="capHealPartition()">✓ Heal Partition &amp; Reconcile</button>
+              </div>
+              <div class="cap-node-grid" id="cap-nodes-container"></div>
+              <div class="console-box" id="cap-event-log" style="max-height:200px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/prebuilt-db-b64.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ch1_ch2.js"></script>
+  <script src="js/ch3_ch4.js"></script>
+  <script src="js/ch5_ch6.js"></script>
+  <script src="js/ch7_ch8.js"></script>
+</body>
+</html>
